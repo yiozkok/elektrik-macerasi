@@ -11,56 +11,60 @@
     --shadow:0 12px 32px rgba(15,23,42,.18); --radius:20px;
   }
   *{box-sizing:border-box}
+  html,body{height:100%;overflow:hidden}
   body{
     margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
     color:var(--ink);
     background:radial-gradient(1200px 600px at 15% -10%,#312e81 0%,transparent 55%),
                radial-gradient(900px 500px at 95% 0%,#0c4a6e 0%,transparent 50%),var(--bg);
-    min-height:100vh;
   }
-  .app{max-width:1240px;margin:0 auto;padding:18px 18px 60px}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#fff;margin-bottom:14px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand .bolt{font-size:34px;filter:drop-shadow(0 0 12px #facc15);animation:pulse 2.4s infinite}
+  .app{max-width:1400px;height:100vh;height:100dvh;margin:0 auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;color:#fff}
+  .brand{display:flex;align-items:center;gap:9px}
+  .brand .bolt{font-size:26px;filter:drop-shadow(0 0 10px #facc15);animation:pulse 2.4s infinite}
   @keyframes pulse{50%{transform:scale(1.12) rotate(-6deg)}}
-  .brand h1{font-size:22px;margin:0;letter-spacing:.2px}
-  .brand p{margin:2px 0 0;font-size:13px;color:#cbd5e1}
-  .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand h1{font-size:18px;margin:0;letter-spacing:.2px}
+  .brand p{margin:1px 0 0;font-size:11px;color:#cbd5e1}
+  .top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;
-    padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+    padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px}
   .icon-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
-    width:38px;height:38px;border-radius:12px;font-size:17px;cursor:pointer;transition:.2s}
+    width:32px;height:32px;border-radius:10px;font-size:15px;cursor:pointer;transition:.2s}
   .icon-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
-  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-  .tab{border:0;border-radius:14px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;
-    background:rgba(255,255,255,.12);color:#e2e8f0;transition:.2s;display:flex;align-items:center;gap:8px}
+  .tabs{display:flex;gap:7px;flex:0 0 auto;flex-wrap:wrap}
+  .tab{border:0;border-radius:11px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.12);color:#e2e8f0;transition:.2s;display:flex;align-items:center;gap:6px}
   .tab:hover{background:rgba(255,255,255,.2)}
   .tab.active{background:#fff;color:#1e293b;box-shadow:var(--shadow)}
+  main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   .view{display:none}
-  .view.active{display:block;animation:fadeIn .3s ease}
+  .view.active{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1 1 auto;animation:fadeIn .3s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .mission-card{padding:18px 22px;margin-bottom:16px;border-left:6px solid var(--watt);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-  .mission-icon{font-size:40px;background:#fffbeb;border:2px solid #fde68a;width:68px;height:68px;border-radius:18px;display:grid;place-items:center;flex-shrink:0}
-  .mission-body{flex:1;min-width:240px}
-  .mission-body h2{margin:0 0 4px;font-size:19px}
-  .mission-body p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-  .goal-chip{display:inline-flex;align-items:center;gap:8px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;
-    padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;margin-top:10px}
-  .level-strip{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-  .lvl-btn{width:34px;height:34px;border-radius:10px;border:2px solid #e2e8f0;background:#f8fafc;color:#94a3b8;font-weight:800;cursor:pointer;transition:.2s}
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
+  .mission-card{padding:9px 14px;border-left:5px solid var(--watt);display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
+  .mission-icon{font-size:24px;background:#fffbeb;border:2px solid #fde68a;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+  .mission-body{flex:1;min-width:220px}
+  .mission-body h2{margin:0 0 2px;font-size:15px}
+  .mission-body p{margin:0;color:var(--muted);font-size:12px;line-height:1.35}
+  .goal-chip{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;
+    padding:4px 10px;border-radius:10px;font-weight:700;font-size:11px;margin-top:5px}
+  .level-strip{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+  .lvl-btn{width:28px;height:28px;border-radius:8px;border:2px solid #e2e8f0;background:#f8fafc;color:#94a3b8;font-weight:800;font-size:12px;cursor:pointer;transition:.2s}
   .lvl-btn.unlocked{background:#fff;color:#1e293b;border-color:#cbd5e1}
   .lvl-btn.done{background:#dcfce7;color:#15803d;border-color:#86efac}
   .lvl-btn.current{background:#fef3c7;color:#b45309;border-color:#f59e0b;transform:scale(1.08)}
 
-  .lab-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:16px;align-items:start}
-  .stage{padding:16px}
-  .stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-  .stage-head h3{margin:0;font-size:16px}
-  .badge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#f1f5f9;color:#475569}
-  .circuit-wrap{background:linear-gradient(180deg,#f8fafc,#eef2ff);border:2px solid #e2e8f0;border-radius:16px;overflow:hidden}
-  svg{display:block;width:100%;height:auto}
+  #labHost,#labHost2,#labShell{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .lab-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,.85fr);gap:10px;align-items:stretch}
+  .stage{padding:10px;min-height:0;display:flex;flex-direction:column;gap:7px}
+  .stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;flex-wrap:wrap}
+  .stage-head h3{margin:0;font-size:14px}
+  .badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#f1f5f9;color:#475569}
+  .circuit-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#f8fafc,#eef2ff);border:2px solid #e2e8f0;border-radius:12px;overflow:hidden}
+  svg{display:block}
+  #circuitSvg{height:100%;width:auto;max-width:100%;max-height:100%;aspect-ratio:700/420}
   .wire{stroke:#334155;stroke-width:5;stroke-linecap:round;fill:none}
   .wire-gap{stroke:#f59e0b;stroke-width:5;stroke-dasharray:9 8;stroke-linecap:round;fill:none;opacity:.85}
   .gap-hit{cursor:pointer;fill:transparent}
@@ -78,86 +82,105 @@
   .meter-label{font-size:22px;font-weight:800;fill:#1e293b;text-anchor:middle;dominant-baseline:central}
   .component-label{font-size:13px;font-weight:700;fill:#475569;text-anchor:middle}
 
-  .analogy{margin-top:14px;padding:14px 16px;background:#f0fdfa;border:2px solid #99f6e4;border-radius:16px}
+  .analogy{flex:0 0 auto;padding:7px 10px;background:#f0fdfa;border:2px solid #99f6e4;border-radius:12px}
   .analogy.hidden{display:none}
-  .analogy h4{margin:0 0 8px;font-size:15px;color:#0f766e;display:flex;align-items:center;gap:8px}
-  .analogy svg{background:#fff;border-radius:12px;border:1px solid #ccfbf1}
+  .analogy h4{margin:0 0 4px;font-size:12px;color:#0f766e;display:flex;align-items:center;gap:6px}
+  .analogy h4 span{font-size:10px}
+  .analogy svg{height:clamp(80px,14vh,145px);width:auto;aspect-ratio:700/205;max-width:100%;margin:0 auto;
+    background:#fff;border-radius:10px;border:1px solid #ccfbf1}
 
-  .side{display:flex;flex-direction:column;gap:14px}
-  .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
-  .meter-box{border-radius:14px;padding:10px 8px;text-align:center;background:#f8fafc;border:2px solid #e2e8f0;transition:.3s}
+  .side{min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-width:thin}
+  .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;flex:0 0 auto}
+  .meter-box{border-radius:10px;padding:5px 4px;text-align:center;background:#f8fafc;border:2px solid #e2e8f0;transition:.3s}
   .meter-box.volt{border-color:#ddd6fe;background:#faf5ff}
   .meter-box.amp{border-color:#bae6fd;background:#f0f9ff}
   .meter-box.watt{border-color:#fde68a;background:#fffbeb}
-  .meter-box .m-title{font-size:13px;font-weight:800;margin-bottom:2px}
+  .meter-box svg{max-width:70px;margin:0 auto}
+  .meter-box .m-title{font-size:11px;font-weight:800;margin-bottom:1px}
   .meter-box.volt .m-title{color:var(--volt)} .meter-box.amp .m-title{color:var(--amp)} .meter-box.watt .m-title{color:var(--watt)}
-  .meter-box .m-val{font-size:25px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-  .meter-box .m-val small{font-size:13px;font-weight:700;margin-left:2px}
-  .meter-box .m-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.3}
+  .meter-box .m-val{font-size:18px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+  .meter-box .m-val small{font-size:11px;font-weight:700;margin-left:2px}
+  .meter-box .m-sub{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.2}
   .needle{stroke:#1e293b;stroke-width:3;stroke-linecap:round;transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform-origin:50px 52px;transform-box:view-box}
 
-  .controls{padding:16px}
-  .controls h3{margin:0 0 12px;font-size:16px}
-  .ctrl-group{margin-bottom:15px}
-  .ctrl-label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:7px}
+  .controls{padding:9px 12px;flex:0 0 auto}
+  .controls h3{margin:0 0 7px;font-size:13px}
+  .ctrl-group{margin-bottom:8px}
+  .ctrl-label{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;margin-bottom:4px}
   .ctrl-label span.v{color:#4338ca}
-  .stepper{display:flex;align-items:center;gap:8px}
-  .stepper button{flex:1;padding:9px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;font-size:18px;font-weight:800;cursor:pointer;transition:.15s}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .stepper button{flex:1;padding:5px;border:2px solid #cbd5e1;border-radius:9px;background:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:.15s}
   .stepper button:hover:not(:disabled){border-color:#6366f1;background:#eef2ff}
   .stepper button:disabled{opacity:.4;cursor:not-allowed}
-  .battery-display{flex:1.4;text-align:center;font-weight:800;font-size:14px;color:#4338ca;background:#eef2ff;border-radius:12px;padding:9px 4px}
-  .cells{display:inline-flex;gap:3px;vertical-align:middle;margin-right:5px}
-  .cell{width:9px;height:20px;border-radius:2px;background:linear-gradient(#6366f1,#4338ca);position:relative}
+  .battery-display{flex:1.4;text-align:center;font-weight:800;font-size:11px;color:#4338ca;background:#eef2ff;border-radius:9px;padding:5px 4px}
+  .cells{display:inline-flex;gap:2px;vertical-align:middle;margin-right:4px}
+  .cell{width:7px;height:15px;border-radius:2px;background:linear-gradient(#6366f1,#4338ca);position:relative}
   .cell:after{content:"";position:absolute;left:50%;top:-3px;transform:translateX(-50%);width:3px;height:3px;background:#4338ca;border-radius:50%}
-  .bulb-options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-  .bulb-btn{border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:9px 5px;cursor:pointer;transition:.2s;text-align:center;font-size:12px;font-weight:700;color:#475569}
-  .bulb-btn .ico{display:block;font-size:22px;margin-bottom:2px}
-  .bulb-btn small{display:block;font-weight:500;font-size:10px;color:#94a3b8}
+  .bulb-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .bulb-btn{border:2px solid #e2e8f0;background:#fff;border-radius:10px;padding:5px 3px;cursor:pointer;transition:.2s;text-align:center;font-size:11px;font-weight:700;color:#475569}
+  .bulb-btn .ico{display:block;font-size:17px;margin-bottom:1px}
+  .bulb-btn small{display:block;font-weight:500;font-size:9px;color:#94a3b8}
   .bulb-btn.active{border-color:var(--watt);background:#fffbeb;color:#b45309;box-shadow:0 4px 14px rgba(245,158,11,.2)}
-  .switch-btn{width:100%;padding:12px;border:0;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;transition:.2s;
+  .switch-btn{width:100%;padding:8px;border:0;border-radius:11px;font-size:13px;font-weight:800;cursor:pointer;transition:.2s;
     background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;box-shadow:0 6px 16px rgba(34,197,94,.3)}
   .switch-btn.off{background:linear-gradient(135deg,#64748b,#475569);box-shadow:0 6px 16px rgba(71,85,105,.25)}
   .switch-btn:hover{transform:translateY(-1px)}
+  .cap-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .cap-btn{border:2px solid #e2e8f0;background:#fff;border-radius:10px;padding:5px 3px;cursor:pointer;transition:.2s;text-align:center;font-size:11px;font-weight:800;color:#475569}
+  .cap-btn small{display:block;font-weight:500;font-size:9px;color:#94a3b8}
+  .cap-btn.active{border-color:#6366f1;background:#eef2ff;color:#4338ca;box-shadow:0 4px 12px rgba(99,102,241,.2)}
+  .charge-wrap{margin-top:7px;background:#f8fafc;border:2px solid #e2e8f0;border-radius:10px;padding:6px 9px}
+  .charge-head{display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-bottom:4px;color:#334155}
+  .charge-bar{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .charge-fill{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#4ade80);border-radius:999px;transition:width .18s linear,background .3s}
+  .charge-note{font-size:9px;color:#94a3b8;margin-top:4px;line-height:1.25}
+  .depleted-banner{margin-top:7px;background:#fef2f2;border:2px solid #fca5a5;border-radius:10px;padding:7px 9px;text-align:center;display:none}
+  .depleted-banner.show{display:block;animation:fadeIn .25s}
+  .depleted-banner .d-title{font-size:12px;font-weight:900;color:#b91c1c}
+  .depleted-banner .d-desc{font-size:10px;color:#7f1d1d;margin:2px 0 5px}
+  .replace-btn{width:100%;padding:6px;border:0;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+  .replace-btn:hover{filter:brightness(1.08)}
 
-  .formula{padding:14px 16px;background:linear-gradient(135deg,#1e293b,#334155);color:#fff;border-radius:16px;text-align:center}
-  .formula .f-title{font-size:12px;color:#cbd5e1;font-weight:700;letter-spacing:.6px;margin-bottom:6px}
-  .formula .f-eq{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;flex-wrap:wrap;display:flex;justify-content:center;align-items:center;gap:5px}
-  .f-num{padding:3px 9px;border-radius:9px}
+  .formula{padding:8px 12px;background:linear-gradient(135deg,#1e293b,#334155);color:#fff;border-radius:12px;text-align:center;flex:0 0 auto}
+  .formula .f-title{font-size:10px;color:#cbd5e1;font-weight:700;letter-spacing:.6px;margin-bottom:3px}
+  .formula .f-eq{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;flex-wrap:wrap;display:flex;justify-content:center;align-items:center;gap:4px}
+  .f-num{padding:2px 8px;border-radius:7px}
   .f-v{background:rgba(139,92,246,.35);color:#ddd6fe} .f-i{background:rgba(14,165,233,.35);color:#bae6fd} .f-p{background:rgba(245,158,11,.4);color:#fde68a}
-  .formula .f-note{font-size:11px;color:#94a3b8;margin-top:7px}
+  .formula .f-note{font-size:10px;color:#94a3b8;margin-top:4px}
 
-  .mission-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:14px 18px}
-  .btn{border:0;border-radius:12px;padding:11px 20px;font-size:14px;font-weight:800;cursor:pointer;transition:.2s}
+  .mission-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:8px 12px;flex:0 0 auto}
+  .btn{border:0;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
   .btn-primary{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.35)}
   .btn-primary:hover{transform:translateY(-2px)}
   .btn-soft{background:#f1f5f9;color:#475569}
   .btn-soft:hover{background:#e2e8f0}
-  .mission-status{font-size:14px;font-weight:700;flex:1;min-width:180px}
+  .mission-status{font-size:13px;font-weight:700;flex:1;min-width:180px}
   .mission-status.ok{color:#15803d} .mission-status.no{color:#b91c1c}
 
-  .lab-intro{padding:16px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .lab-intro h2{margin:0;font-size:19px}.lab-intro p{margin:4px 0 0;color:var(--muted);font-size:14px}
-  .toggle-chip{border:2px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .lab-intro{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex:0 0 auto}
+  .lab-intro h2{margin:0;font-size:16px}.lab-intro p{margin:2px 0 0;color:var(--muted);font-size:12px}
+  .toggle-chip{border:2px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
 
-  .quiz-wrap{max-width:780px;margin:0 auto}
-  .quiz-card{padding:26px}
-  .quiz-progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:18px}
+  #view-quiz{overflow-y:auto;justify-content:center}
+  .quiz-wrap{max-width:780px;margin:0 auto;width:100%}
+  .quiz-card{padding:18px 22px}
+  .quiz-progress{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
   .quiz-progress > div{height:100%;background:linear-gradient(90deg,var(--volt),var(--amp),var(--watt));transition:width .3s}
-  .q-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
-  .q-text{font-size:21px;font-weight:800;margin:0 0 18px;line-height:1.4}
-  .options{display:grid;gap:10px}
-  .opt{text-align:left;padding:14px 16px;border:2px solid #e2e8f0;border-radius:14px;background:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:.18s;color:var(--ink)}
+  .q-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .q-text{font-size:18px;font-weight:800;margin:0 0 12px;line-height:1.35}
+  .options{display:grid;gap:8px}
+  .opt{text-align:left;padding:10px 14px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:.18s;color:var(--ink)}
   .opt:hover:not(:disabled){border-color:#818cf8;background:#eef2ff;transform:translateX(3px)}
   .opt.correct{border-color:var(--ok);background:#dcfce7;color:#166534}
   .opt.wrong{border-color:var(--err);background:#fee2e2;color:#991b1b}
   .opt:disabled{cursor:default}
-  .explain{margin-top:16px;padding:14px 16px;border-radius:14px;background:#f8fafc;border-left:5px solid var(--amp);font-size:14px;line-height:1.55;display:none}
+  .explain{margin-top:12px;padding:10px 14px;border-radius:12px;background:#f8fafc;border-left:5px solid var(--amp);font-size:13px;line-height:1.5;display:none}
   .explain.show{display:block;animation:fadeIn .25s}
-  .quiz-footer{display:flex;justify-content:flex-end;margin-top:18px}
-  .score-box{text-align:center;padding:34px 20px}
-  .score-box .big{font-size:64px}
-  .score-box h2{margin:8px 0;font-size:26px}
-  .score-box p{color:var(--muted);margin:0 0 20px}
+  .quiz-footer{display:flex;justify-content:flex-end;margin-top:12px}
+  .score-box{text-align:center;padding:22px 20px}
+  .score-box .big{font-size:48px}
+  .score-box h2{margin:6px 0;font-size:22px}
+  .score-box p{color:var(--muted);margin:0 0 16px}
 
   .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.7);display:none;place-items:center;padding:18px;z-index:50;backdrop-filter:blur(4px)}
   .modal-back.open{display:grid}
@@ -185,10 +208,30 @@
   @keyframes fall{to{transform:translateY(460px) rotate(360deg);opacity:0}}
   .celeb-card h2{margin:8px 0;font-size:24px}
   .celeb-card p{color:#475569;line-height:1.6;font-size:14px;margin:0 0 20px}
-  .footnote{text-align:center;color:#94a3b8;font-size:12px;margin-top:26px}
-  @media(max-width:900px){.lab-grid{grid-template-columns:1fr}.meters{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:520px){.brand h1{font-size:18px}.meters{grid-template-columns:1fr}.meter-box{display:flex;align-items:center;gap:10px;text-align:left}
-    .meter-box .m-sub{margin:0 0 0 auto}.meter-box .m-val{margin-left:auto}}
+  .footnote{display:none;text-align:center;color:#94a3b8;font-size:11px;margin-top:16px}
+
+  /* Telefon, tablet ve çok kısa ekranlarda normal kaydırmaya dön */
+  @media(max-width:900px),(max-height:560px){
+    html,body{height:auto;overflow:auto}
+    .app{height:auto;min-height:100vh;overflow:visible;padding:12px}
+    .view.active{display:block}
+    #labHost,#labHost2,#labShell{display:block}
+    .lab-grid{display:grid;grid-template-columns:1fr;align-items:start}
+    .stage{display:block}
+    .circuit-wrap{display:block}
+    #circuitSvg{height:auto;width:100%;max-height:none;aspect-ratio:auto}
+    .analogy{margin-top:10px}
+    .analogy svg{height:auto;width:100%;max-height:none;aspect-ratio:auto}
+    .side{overflow:visible}
+    .mission-card,.mission-actions,.lab-intro{margin-bottom:10px}
+    .footnote{display:block}
+    .modal{max-height:90vh}
+  }
+  @media(max-width:520px){
+    .brand h1{font-size:16px}.brand p{display:none}
+    .meters{grid-template-columns:1fr}.meter-box{display:flex;align-items:center;gap:10px;text-align:left}
+    .meter-box svg{max-width:56px}.meter-box .m-sub{margin:0 0 0 auto}.meter-box .m-val{margin-left:auto}
+  }
 </style>
 </head>
 <body>
@@ -247,7 +290,7 @@
     </section>
   </main>
 
-  <p class="footnote">⚡ 6. sınıf Fen Bilimleri için etkileşimli öğrenme oyunu · Tüm hesaplamalar ideal devre varsayımıyla yapılır (V = pil × 1,5 V, I = V ÷ R, P = V × I).</p>
+  <p class="footnote">⚡ 6. sınıf Fen Bilimleri için etkileşimli öğrenme oyunu · İdeal devre varsayımı: V = pil × 1,5 V, I = V ÷ R, P = V × I · Pil tüketimi hızlandırılmıştır (1 saniye = 5 dakika, kapasite Ah).</p>
 </div>
 
 <!-- ORTAK LABORATUVAR PANELİ (modlar arasında taşınır) -->
@@ -299,10 +342,11 @@
           <!-- Pil -->
           <g id="batteryGroup">
             <rect x="136" y="294" width="88" height="72" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2.5"/>
+            <rect id="batteryCharge" x="140" y="298" width="80" height="64" rx="8" fill="#4ade80" opacity=".35" style="transition:height .18s linear,y .18s linear,fill .3s"/>
             <g id="batteryCells"></g>
             <text x="128" y="300" font-size="20" font-weight="800" fill="#334155">−</text>
             <text x="228" y="300" font-size="20" font-weight="800" fill="#334155">+</text>
-            <text class="component-label" x="180" y="388" id="batteryLabel">Pil: 3,0 V</text>
+            <text class="component-label" x="180" y="388" id="batteryLabel">Pil: 3,0 V · 2,4 Ah</text>
           </g>
 
           <!-- Anahtar (şekle tıklayarak da açılıp kapanabilir) -->
@@ -411,6 +455,24 @@
             <button class="bulb-btn" data-r="2"><span class="ico">💡</span>2 Ω<small>Az dirençli</small></button>
           </div>
         </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>🔋 Pil kapasitesi (enerji deposu)</span><span class="v" id="capInfo">2,4 Ah · Orta</span></div>
+          <div class="cap-options" id="capOptions">
+            <button class="cap-btn" data-c="1.2">1,2 Ah<small>Kısa ömürlü</small></button>
+            <button class="cap-btn active" data-c="2.4">2,4 Ah<small>Standart</small></button>
+            <button class="cap-btn" data-c="4.8">4,8 Ah<small>Uzun ömürlü</small></button>
+          </div>
+          <div class="charge-wrap">
+            <div class="charge-head"><span id="chargeText">Kalan: 2,4 / 2,4 Ah</span><span id="chargePct">%100</span></div>
+            <div class="charge-bar"><div class="charge-fill" id="chargeBar"></div></div>
+            <div class="charge-note">Akım (A) arttıkça pil daha hızlı biter · 1 saniye = 5 dakika kullanım</div>
+          </div>
+          <div class="depleted-banner" id="depletedBanner">
+            <div class="d-title">🪫 Pil Bitti!</div>
+            <div class="d-desc">Enerji tükendi → Volt = 0 V, Amper = 0 A, ampul sönner.</div>
+            <button class="replace-btn" id="replaceBtn">🔄 Yeni Pil Tak / Şarj Et</button>
+          </div>
+        </div>
         <button class="switch-btn" id="switchBtn">🔌 Anahtarı Kapat</button>
       </div>
 
@@ -449,18 +511,24 @@
   const fmt = n => Number(n).toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:2});
   const near = (a,b) => Math.abs(a-b) < 0.02;
 
+  const CAPACITIES = [1.2, 2.4, 4.8];
+  const SIM_HOURS_PER_SEC = 5/60; // 1 oyun saniyesi = 5 dakika gerçek kullanım
   const state = {
     mode:'adventure', batteries:2, resistance:3, switchClosed:false,
+    capacity:2.4, remaining:2.4, depleted:false, sawDepletion:false,
     wires:[false,false,false], level:0, completed:[], awarded:[], stars:0, quizBest:0,
     sound:true, showAnalogy:true, quizIndex:0, quizScore:0, quizAnswered:false
   };
   try{
     const saved = JSON.parse(localStorage.getItem('elektrikMacerasi_v1')||'{}');
     Object.assign(state, {completed:saved.completed||[], awarded:saved.awarded||[], stars:saved.stars||0, quizBest:saved.quizBest||0});
+    if(CAPACITIES.includes(saved.capacity)) state.capacity=saved.capacity;
   }catch(e){}
-  const save = () => { try{ localStorage.setItem('elektrikMacerasi_v1', JSON.stringify({completed:state.completed,awarded:state.awarded,stars:state.stars,quizBest:state.quizBest})); }catch(e){} };
+  state.remaining = state.capacity;
+  const save = () => { try{ localStorage.setItem('elektrikMacerasi_v1', JSON.stringify({completed:state.completed,awarded:state.awarded,stars:state.stars,quizBest:state.quizBest,capacity:state.capacity})); }catch(e){} };
 
-  const V = () => state.batteries * 1.5;
+  const Vnom = () => state.batteries * 1.5;
+  const V = () => state.depleted ? 0 : Vnom();
   const circuitClosed = () => state.switchClosed && state.wires.every(Boolean);
   const I = () => circuitClosed() ? V()/state.resistance : 0;
   const P = () => V() * I();
@@ -526,12 +594,22 @@
     },
     {
       icon:'🏆', title:'5. Bölüm · Usta Mühendis',
-      story:'Son görev! Bir devreyi tam olarak şu değerlere ayarla: Voltmetre 4,5 V, ampermetre 1,5 A (o zaman güç 6,75 W olur).',
+      story:'Bir devreyi tam olarak şu değerlere ayarla: Voltmetre 4,5 V, ampermetre 1,5 A (o zaman güç 6,75 W olur).',
       goal:'4,5 V ve 1,5 A', reward:3,
       setup:()=>{ state.wires=[true,true,true]; state.switchClosed=true; state.batteries=1; state.resistance=6; },
       check:()=>circuitClosed() && near(V(),4.5) && near(I(),1.5),
       hint:'4,5 V → 3 pil. Akım 1,5 A olsun: 4,5 ÷ 1,5 = 3 Ω ampul. Kontrol et: 4,5 × 1,5 = 6,75 W!',
       lesson:'Elektrik mühendisi oldun! Üç büyüklüğü birbirine bağlayan ilişkiyi kavradın: Volt basınç, Amper akış, Watt güç; P = V × I ve I = V ÷ R.'
+    },
+    {
+      icon:'🪫', title:'6. Bölüm · Pilin Kapasitesi ve Bitişi',
+      story:'Pilin içinde sınırlı enerji vardır: buna kapasite (Amper-saat, Ah) denir. Akım arttıkça pil daha çabuk biter! Önce bu pili tamamen tüket, sonra yeni pil takıp ampulü yeniden yak.',
+      goal:'Pili bitir 🪫 → yeni pil tak ve ampulü yak 💡', reward:3,
+      setup:()=>{ state.wires=[true,true,true]; state.switchClosed=true; state.batteries=2; state.resistance=2;
+                  state.capacity=1.2; state.remaining=1.2; state.depleted=false; state.sawDepletion=false; save(); },
+      check:()=>state.sawDepletion && !state.depleted && circuitClosed() && I()>0,
+      hint:'1,2 Ah pil 1,5 A akımla yaklaşık 10 saniyede biter. "🪫 Pil Bitti!" görünce "🔄 Yeni Pil Tak / Şarj Et" düğmesine bas!',
+      lesson:'Bravo! Kapasite (Ah) pilin ne kadar enerji depoladığını gösterir. Akım (amper) büyüdükçe pil o kadar hızlı biter; pil bitince voltaj ve akım sıfırlanır, ampul söner. Yeni pil veya şarjla devre yeniden çalışır.'
     }
   ];
 
@@ -551,14 +629,33 @@
       short.setAttribute('stroke','#6366f1');short.setAttribute('stroke-width','4');short.setAttribute('stroke-linecap','round');
       g.append(long,short);
     }
-    $('batteryLabel').textContent='Pil: '+fmt(V())+' V';
-    $('battInfo').textContent=state.batteries+' pil = '+fmt(V())+' V';
+    $('batteryLabel').textContent=state.depleted?'🪫 PİL BİTTİ · '+fmt(Vnom())+' V':'Pil: '+fmt(Vnom())+' V · '+fmt(state.capacity)+' Ah';
+    $('battInfo').textContent=state.batteries+' pil = '+fmt(Vnom())+' V';
     $('battCellText').textContent=state.batteries+' × 1,5 V';
     $('cellIcons').innerHTML='<span class="cell"></span>'.repeat(state.batteries);
     $('battMinus').disabled=state.batteries<=1; $('battPlus').disabled=state.batteries>=4;
     $('tankVoltText').textContent=fmt(V())+' V';
     $('tankWater').setAttribute('y', 170-(V()/6)*140);
     $('tankWater').setAttribute('height', (V()/6)*140);
+    renderCharge();
+  }
+
+  // Her karede hafif güncellenen pil doluluk göstergesi
+  function renderCharge(){
+    const pct=Math.max(0,Math.min(1,state.remaining/state.capacity));
+    const color=pct>.5?'#22c55e':pct>.2?'#f59e0b':'#ef4444';
+    const fill=$('chargeBar');
+    fill.style.width=(pct*100).toFixed(1)+'%';
+    fill.style.background=pct>.5?'linear-gradient(90deg,#22c55e,#4ade80)':pct>.2?'linear-gradient(90deg,#f59e0b,#fbbf24)':'linear-gradient(90deg,#ef4444,#f87171)';
+    $('chargeText').textContent=state.depleted?'Kalan: 0,0 / '+fmt(state.capacity)+' Ah':'Kalan: '+fmt(state.remaining)+' / '+fmt(state.capacity)+' Ah';
+    $('chargePct').textContent='%'+Math.round(pct*100);
+    $('chargePct').style.color=color;
+    const r=$('batteryCharge'), h=64*pct;
+    r.setAttribute('y',(362-h).toFixed(1)); r.setAttribute('height',h.toFixed(1));
+    r.setAttribute('fill',color); r.setAttribute('opacity',state.depleted?'.15':'.35');
+    $('depletedBanner').classList.toggle('show',state.depleted);
+    document.querySelectorAll('.cap-btn').forEach(b=>b.classList.toggle('active',+b.dataset.c===state.capacity));
+    $('capInfo').textContent=fmt(state.capacity)+' Ah · '+({1.2:'Kısa',2.4:'Standart',4.8:'Uzun'})[state.capacity];
   }
 
   function update(){
@@ -593,7 +690,7 @@
     $('valveGroup').firstElementChild.setAttribute('fill', state.switchClosed?'#22c55e':'#ef4444');
     $('pipeWater1').setAttribute('stroke',state.switchClosed?'#38bdf8':'#cbd5e1');
     $('pipeWater2').setAttribute('stroke',state.switchClosed?'#38bdf8':'#cbd5e1');
-    $('circuitState').textContent=closed ? '🟢 Devre kapalı · Akım akıyor' : '🔴 Devre açık · Akım yok';
+    $('circuitState').textContent=state.depleted ? '🪫 Pil bitti · Akım yok' : closed ? '🟢 Devre kapalı · Akım akıyor' : '🔴 Devre açık · Akım yok';
     $('switchBtn').textContent=state.switchClosed?'🔌 Anahtarı Aç':'🔌 Anahtarı Kapat';
     $('switchBtn').classList.toggle('off',!state.switchClosed);
 
@@ -621,6 +718,15 @@
     else if(state.level===0 && state.wires.every(Boolean) && !state.switchClosed){
       el.textContent='🔌 Kablolar tamam! Şimdi şekildeki ANAHTARa tıkla.'; el.className='mission-status ok';
     }
+    else if(state.level===5 && state.depleted){
+      el.textContent='🪫 Pil bitti! Şimdi "🔄 Yeni Pil Tak / Şarj Et" düğmesine bas.'; el.className='mission-status ok';
+    }
+    else if(state.level===5 && state.sawDepletion){
+      el.textContent='🔋 Yeni pil takıldı, ampul yeniden yandı! "Kontrol Et"e bas.'; el.className='mission-status ok';
+    }
+    else if(state.depleted){
+      el.textContent='🪫 Pil bitti! "🔄 Yeni Pil Tak / Şarj Et" ile devam et.'; el.className='mission-status no';
+    }
     else { el.textContent='🎯 Hedef: '+lv.goal; el.className='mission-status no'; }
   }
 
@@ -638,7 +744,9 @@
     if(!unlocked(i)) return;
     state.level=i;
     const lv=LEVELS[i];
+    if(i<5){ state.capacity=2.4; state.remaining=2.4; state.depleted=false; save(); }
     lv.setup();
+    state.remaining=state.capacity; state.depleted=false;
     $('missionIcon').textContent=lv.icon;
     $('missionTitle').textContent=lv.title;
     $('missionStory').textContent=lv.story;
@@ -677,7 +785,17 @@
   let wheelAngle=0, last=performance.now();
   function frame(t){
     const dt=Math.min((t-last)/1000,.05); last=t;
-    const cur=I(), closed=circuitClosed();
+    // Pil kapasitesi tüketimi: 1 oyun saniyesi = 5 dakika kullanım
+    if(!state.depleted && circuitClosed() && state.remaining>0){
+      state.remaining=Math.max(0, state.remaining - I()*SIM_HOURS_PER_SEC*dt);
+      if(state.remaining<=0){
+        state.depleted=true; state.sawDepletion=true;
+        beep(190,.35,'sawtooth',.07);
+        toast('🪫 Pil bitti! Volt ve amper sıfırlandı. "Yeni Pil Tak" ile yeniden başla.');
+        update();
+      } else renderCharge();
+    }
+    const cur=I(), closed=circuitClosed() && !state.depleted;
     const speed=closed ? 40+cur*95 : 0;
     electrons.forEach(e=>{
       e.pos=(e.pos+speed*dt)%loopLen;
@@ -700,6 +818,16 @@
   $('battMinus').onclick=()=>{ if(state.batteries>1){state.batteries--;update();beep(420,.06);} };
   $('battPlus').onclick=()=>{ if(state.batteries<4){state.batteries++;update();beep(560,.06);} };
   document.querySelectorAll('.bulb-btn').forEach(b=>b.onclick=()=>{ state.resistance=+b.dataset.r;update();beep(500,.06); });
+  document.querySelectorAll('.cap-btn').forEach(b=>b.onclick=()=>{
+    state.capacity=+b.dataset.c; state.remaining=state.capacity; state.depleted=false;
+    update(); save(); beep(540,.07);
+    toast('🔋 '+fmt(state.capacity)+' Ah kapasiteli yeni pil takıldı.');
+  });
+  $('replaceBtn').onclick=()=>{
+    state.remaining=state.capacity; state.depleted=false;
+    update(); beep(780,.12,'triangle');
+    toast('🔄 Yeni pil takıldı! Volt ve akım geri geldi ⚡');
+  };
   function toggleSwitch(){
     state.switchClosed=!state.switchClosed;
     update();
@@ -746,7 +874,7 @@
     if(mode==='adventure') $('labHost').appendChild(shell);
     else if(mode==='lab') $('labHost2').appendChild(shell);
     if(mode==='adventure'){ if(!unlocked(state.level))state.level=0; loadLevel(state.level); }
-    if(mode==='lab'){ state.wires=[true,true,true]; state.switchClosed=true; update(); }
+    if(mode==='lab'){ state.wires=[true,true,true]; state.switchClosed=true; state.remaining=state.capacity; state.depleted=false; update(); }
     if(mode==='quiz') startQuiz();
     beep(580,.06);
   }
@@ -769,6 +897,10 @@
         toast('🔌 Önce 1, 2 ve 3 numaralı kesikli kabloları tak!');
       else if(state.level===0 && !state.switchClosed)
         toast('🔌 Kablolar tamam! Şimdi şekildeki anahtarı kapat (veya "Anahtarı Kapat" düğmesine bas).');
+      else if(state.depleted)
+        toast('🪫 Pil bitti! Önce "🔄 Yeni Pil Tak / Şarj Et" düğmesine bas.');
+      else if(state.level===5 && !state.sawDepletion)
+        toast('⏳ Pilin bitmesini bekle: kapasite çubuğu dolu → boşalmalı!');
       else toast('Henüz olmadı! İpucuna göz at veya ölçümleri kontrol et. 💡');
     }
   };
@@ -786,19 +918,24 @@
       <div class="concept w"><div class="ci">💡</div><h3>WATT (W)</h3><div class="unit">Elektrik gücü</div>
         <p>Birim zamanda yapılan elektrik işidir; ampulün <b>parlaklığı</b> ve değirmenin <b>dönme gücü</b> gibidir.</p>
         <div class="ex">📌 Formül: <b>P = V × I</b>. Örnek: 3 V × 1 A = 3 W. Volt ya da amper artarsa güç artar.</div></div>
+      <div class="concept v" style="background:#f0fdf4;border-color:#bbf7d0"><div class="ci">🪫</div><h3>KAPASİTE (Ah)</h3><div class="unit">Pilin depoladığı enerji</div>
+        <p><b>Amper-saat (Ah)</b> pilin içinde ne kadar elektrik depolandığını anlatır. Su deposundaki <b>su miktarı</b> gibidir: ne kadar çoksa o kadar uzun süre akar.</p>
+        <div class="ex">📌 2,4 Ah'lik pil 1 A akımla 2,4 saat, 2 A akımla 1,2 saat dayanır. <b>Akım arttıkça pil daha hızlı biter!</b> Pil bitince V = 0 V, I = 0 A olur.</div>
+        <div class="ex">🔎 Ek bilgi: Piller art arda (seri) bağlanınca <b>voltlar toplanır, kapasite aynı kalır</b>.</div></div>
     </div>
     <div style="margin-top:16px;padding:14px;background:#f8fafc;border-radius:14px;font-size:13px;line-height:1.6">
-      <b>🧠 Hatırla:</b> Su deposunun yüksekliği = <span style="color:#8b5cf6;font-weight:800">Volt</span> · Borudaki akış hızı =
-      <span style="color:#0ea5e9;font-weight:800">Amper</span> · Değirmenin ürettiği güç =
+      <b>🧠 Hatırla:</b> Depodaki su miktarı = <span style="color:#15803d;font-weight:800">Kapasite (Ah)</span> · Yükseklik/basınç =
+      <span style="color:#8b5cf6;font-weight:800">Volt</span> · Akış hızı =
+      <span style="color:#0ea5e9;font-weight:800">Amper</span> · Değirmenin gücü =
       <span style="color:#f59e0b;font-weight:800">Watt</span>.
     </div>`;
   const HOWTO_HTML = `
     <ol class="howto">
-      <li><b>Macera Bölümleri:</b> 5 görevde sırayla kapalı devre, volt, amper ve watt'ı keşfet. Her bölümde pilleri, ampulü ve anahtarı değiştirip <b>Kontrol Et</b>'e bas.</li>
-      <li><b>Serbest Laboratuvar:</b> Sınırsız deney yap! Pil sayısı (1–4), ampul direnci (2, 3, 6 Ω) ve anahtar ile oynayarak göstergeleri, elektron akışını, ampul parlaklığını ve su benzetmesini izle.</li>
-      <li><b>Kavram Testi:</b> 8 soruluk testle öğrendiklerini pekiştir ve rozet kazan.</li>
+      <li><b>Macera Bölümleri:</b> 6 görevde sırayla kapalı devre, volt, amper, watt ve <b>pil kapasitesi / bitişi</b>'ni keşfet. Her bölümde pilleri, ampulü, kapasiteyi ve anahtarı değiştirip <b>Kontrol Et</b>'e bas.</li>
+      <li><b>Serbest Laboratuvar:</b> Sınırsız deney yap! Pil sayısı (1–4), ampul direnci (2, 3, 6 Ω), <b>pil kapasitesi (1,2 / 2,4 / 4,8 Ah)</b> ve anahtar ile oynayarak göstergeleri, elektron akışını, ampul parlaklığını ve su benzetmesini izle. Pil bittiğinde <b>Yeni Pil Tak / Şarj Et</b> ile yeniden başla.</li>
+      <li><b>Kavram Testi:</b> 11 soruluk testle öğrendiklerini pekiştir ve rozet kazan.</li>
       <li><b>İpucu:</b> Takıldığında "💡 İpucu" düğmesine bas; sana bir sonraki adımı söyler.</li>
-      <li><b>Öğretmen notu:</b> Öğrenciden önce "aynı pille 6 Ω ve 2 Ω ampulün amperini karşılaştır" ve "volt sabitken watt'ı nasıl artırabilirim?" sorularını tahmin ettirmesi önerilir.</li>
+      <li><b>Öğretmen notu:</b> "Aynı pille 6 Ω ve 2 Ω ampulün amperini ve pilin bitme süresini karşılaştır", "volt sabitken watt'ı nasıl artırabilirim?" ve "pil neden birden sönüverir?" sorularını tahmin ettirmesi önerilir.</li>
     </ol>`;
   function openModal(title,html){ $('modalTitle').textContent=title; $('modalContent').innerHTML=html; $('modalBack').classList.add('open'); beep(640,.06); }
   $('conceptBtn').onclick=()=>openModal('📖 Kavram Defteri',CONCEPT_HTML);
@@ -823,12 +960,18 @@
     {q:'Su borusu benzetmesinde "su basıncı" hangi elektrik büyüklüğüne benzer?', o:['Volt','Amper','Watt'], c:0,
      e:'Yüksek su deposu daha fazla basınç yapar; yüksek voltaj da elektronları daha güçlü iter.'},
     {q:'Anahtar açıkken ampulün yanmamasının nedeni nedir?', o:['Pillerin voltajı sıfırlanır','Devre kesildiği için akım akamaz','Ampulün direnci yok olur'], c:1,
-     e:'Elektrik yalnızca kapalı devrede akar. Anahtar açıkken döngü kopar, akım = 0 A olur.'}
+     e:'Elektrik yalnızca kapalı devrede akar. Anahtar açıkken döngü kopar, akım = 0 A olur.'},
+    {q:'Pilin kapasitesi (Amper-saat, Ah) neyi anlatır?', o:['Pilin itici gücünü','Pilin depoladığı enerji miktarını','Ampulün direncini'], c:1,
+      e:'Kapasite (Ah), pilin içinde depolanan elektrik yükünü gösterir. Su deposundaki su miktarı gibidir; büyük kapasiteli pil daha uzun süre dayanır.'},
+    {q:'Aynı pil kullanılırken devreden geçen akım (amper) artırılırsa pil nasıl etkilenir?', o:['Daha geç biter','Daha hızlı biter','Kapasitesi iki katına çıkar'], c:1,
+      e:'Kapasite sabitken akım büyürse enerji daha hızlı tükenir: süre = kapasite ÷ akım. Bu yüzden yüksek akımlı ampul pili çabuk bitirir.'},
+    {q:'Bir pil tamamen bittiğinde devrede ne olur?', o:['Volt ve akım sıfırlanır, ampul söner','Volt iki katına çıkar','Sadece watt sıfırlanır, akım devam eder'], c:0,
+      e:'Pilin depoladığı enerji tükenince voltajı düşer, akım akmaz (0 A), güç 0 W olur ve ampul söner. Yeni pil veya şarj gerekir.'}
   ];
   function renderQuiz(){
     const card=$('quizCard');
     if(state.quizIndex>=QUESTIONS.length){
-      const badge=state.quizScore>=7?'🏆 Elektrik Ustası':state.quizScore>=5?'⭐ Meraklı Mühendis':'🔌 Gelişen Kaşif';
+      const badge=state.quizScore>=9?'🏆 Elektrik Ustası':state.quizScore>=7?'⭐ Meraklı Mühendis':'🔌 Gelişen Kaşif';
       if(state.quizScore>state.quizBest){state.quizBest=state.quizScore;state.stars+=2;save();}
       card.innerHTML=`<div class="score-box"><div class="big">🎉</div><h2>${badge}</h2>
         <p>${state.quizScore} / ${QUESTIONS.length} doğru · En iyi skorun: ${state.quizBest} / ${QUESTIONS.length}</p>
